@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  operations-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: openfmr-operations-ui
+    ports:
+      - "3001:80"
+    restart: unless-stopped
+    networks:
+      - openfmr_global_net
+
+# Attach to the shared OpenFMR network so this frontend can reach
+# the FHIR Gateway, Keycloak IdP, and other services at runtime.
+networks:
+  openfmr_global_net:
+    external: true
