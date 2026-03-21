@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { completeSmartHandshake } from "../utils/fhirWrapper";
 import type Client from "fhirclient/lib/Client";
 
@@ -32,22 +32,24 @@ type SubmitStatus = "idle" | "submitting" | "success" | "error";
 function PatientRegistration() {
   const [client, setClient] = useState<Client | null>(null);
   const [loading, setLoading] = useState(true);
-  const [authError, setAuthError] = useState<string | null>(null);
+
   const [form, setForm] = useState<FormData>({
     firstName: "", lastName: "", dateOfBirth: "", gender: "", nationalId: "", phoneNumber: "",
   });
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>("idle");
   const [submitMessage, setSubmitMessage] = useState("");
 
+  const navigate = useNavigate();
+
   useEffect(() => {
     completeSmartHandshake()
       .then((c) => setClient(c))
       .catch((err) => {
         console.error("SMART handshake failed:", err);
-        setAuthError("Authentication failed. Please launch from the EHR.");
+        navigate("/launch");
       })
       .finally(() => setLoading(false));
-  }, []);
+  }, [navigate]);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -94,16 +96,7 @@ function PatientRegistration() {
     );
   }
 
-  if (authError) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-red-50 to-red-100 p-8">
-        <div className="max-w-md rounded-2xl bg-white p-8 shadow-xl ring-1 ring-red-100">
-          <h2 className="text-xl font-semibold text-red-800">Authentication Error</h2>
-          <p className="mt-2 text-sm text-red-600">{authError}</p>
-        </div>
-      </div>
-    );
-  }
+
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
