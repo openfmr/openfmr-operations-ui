@@ -1,15 +1,15 @@
 {
-  "authorization_endpoint": "http://localhost:8443/realms/openfmr/protocol/openid-connect/auth",
-  "token_endpoint": "http://localhost:8443/realms/openfmr/protocol/openid-connect/token",
-  "introspection_endpoint": "http://localhost:8443/realms/openfmr/protocol/openid-connect/token/introspect",
-  "management_endpoint": "http://localhost:8443/realms/openfmr/protocol/openid-connect/userinfo",
-  "jwks_uri": "http://localhost:8443/realms/openfmr/protocol/openid-connect/certs",
-  "issuer": "http://localhost:8443/realms/openfmr",
+  "authorization_endpoint": "http://localhost:8180/realms/openfmr/protocol/openid-connect/auth",
+  "token_endpoint": "http://localhost:8180/realms/openfmr/protocol/openid-connect/token",
+  "introspection_endpoint": "http://localhost:8180/realms/openfmr/protocol/openid-connect/token/introspect",
+  "management_endpoint": "http://localhost:8180/realms/openfmr/protocol/openid-connect/userinfo",
+  "jwks_uri": "http://localhost:8180/realms/openfmr/protocol/openid-connect/certs",
+  "issuer": "http://localhost:8180/realms/openfmr",
   "grant_types_supported": [
     "authorization_code",
     "refresh_token"
   ],
-  "registration_endpoint": "http://localhost:8443/realms/openfmr/clients-registrations/openid-connect",
+  "registration_endpoint": "http://localhost:8180/realms/openfmr/clients-registrations/openid-connect",
   "scopes_supported": [
     "openid",
     "fhirUser",

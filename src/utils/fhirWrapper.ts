@@ -64,7 +64,7 @@ export function logout(): void {
   sessionStorage.clear();
 
   const keycloakLogout =
-    "http://localhost:8443/realms/openfmr/protocol/openid-connect/logout";
+    "http://localhost:8180/realms/openfmr/protocol/openid-connect/logout";
   const redirectAfterLogout = `${window.location.origin}/launch`;
   window.location.href = `${keycloakLogout}?post_logout_redirect_uri=${encodeURIComponent(redirectAfterLogout)}&client_id=openfmr-smart-client`;
 }
