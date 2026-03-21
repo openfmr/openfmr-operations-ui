@@ -38,6 +38,11 @@ function OperationsDashboard() {
   useEffect(() => {
     completeSmartHandshake()
       .then(async (fhirClient) => {
+        // If the client loaded from an incomplete state (no access token), force re-auth
+        if (!fhirClient.state?.tokenResponse?.access_token) {
+          throw new Error("No access token found. Session may be incomplete.");
+        }
+
         setClient(fhirClient);
 
         // Attempt to read the logged-in user (a Practitioner resource)
