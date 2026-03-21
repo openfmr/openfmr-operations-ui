@@ -32,7 +32,7 @@ export function initSmartLaunch(): Promise<string | void> {
 
   return FHIR.oauth2.authorize({
     clientId: import.meta.env.VITE_CLIENT_ID || "openfmr-smart-client",
-    scope: import.meta.env.VITE_SCOPES || "openid profile email",
+    scope: import.meta.env.VITE_SCOPES || "openid profile email offline_access",
     redirectUri:
       import.meta.env.VITE_REDIRECT_URI || window.location.origin + "/",
     iss: fhirBase,
