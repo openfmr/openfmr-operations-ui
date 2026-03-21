@@ -61,10 +61,35 @@ export function completeSmartHandshake(): Promise<Client> {
  * user out, it redirects back to the app's /launch page.
  */
 export function logout(): void {
+  // Extract the id_token from the SMART state before clearing sessionStorage
+  let idToken = "";
+  try {
+    const smartKey = sessionStorage.getItem("SMART_KEY");
+    if (smartKey) {
+      const stateId = JSON.parse(smartKey);
+      const stateStr = sessionStorage.getItem(stateId);
+      if (stateStr) {
+        const state = JSON.parse(stateStr);
+        if (state.tokenResponse && state.tokenResponse.id_token) {
+          idToken = state.tokenResponse.id_token;
+        }
+      }
+    }
+  } catch (e) {
+    console.warn("Could not extract id_token for logout:", e);
+  }
+
   sessionStorage.clear();
 
-  const keycloakLogout =
-    "http://localhost:8180/realms/openfmr/protocol/openid-connect/logout";
+  const keycloakLogout = "http://localhost:8180/realms/openfmr/protocol/openid-connect/logout";
   const redirectAfterLogout = `${window.location.origin}/launch`;
-  window.location.href = `${keycloakLogout}?post_logout_redirect_uri=${encodeURIComponent(redirectAfterLogout)}&client_id=openfmr-smart-client`;
+  
+  let logoutUrl = `${keycloakLogout}?post_logout_redirect_uri=${encodeURIComponent(redirectAfterLogout)}&client_id=openfmr-smart-client`;
+  
+  // Keycloak >= 18 requires id_token_hint for an automated redirect
+  if (idToken) {
+    logoutUrl += `&id_token_hint=${idToken}`;
+  }
+  
+  window.location.href = logoutUrl;
 }
