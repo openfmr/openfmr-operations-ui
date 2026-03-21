@@ -53,11 +53,9 @@ function OperationsDashboard() {
         }
       })
       .catch((err) => {
-        console.error("SMART handshake failed:", err);
-        setError(
-          "Failed to complete the SMART on FHIR handshake. " +
-            "Please ensure you launched this application from your EHR system."
-        );
+        console.warn("No active SMART session, redirecting to /launch:", err.message);
+        // No valid session → kick off the OAuth2 flow
+        window.location.href = "/launch";
       })
       .finally(() => setLoading(false));
   }, []);
