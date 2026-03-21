@@ -3,11 +3,11 @@
  *
  * This module wraps the `fhirclient` library for the SMART on FHIR
  * **standalone launch** flow. The FHIR base URL should point to a FHIR
- * server (or proxy) whose CapabilityStatement or .well-known/smart-
- * configuration advertises the Keycloak OAuth2 endpoints.
+ * server (or proxy) whose .well-known/smart-configuration advertises
+ * the Keycloak OAuth2 endpoints.
  *
  * Environment variables (injected by Vite at build time):
- *   VITE_FHIR_BASE_URL  — The FHIR server endpoint
+ *   VITE_FHIR_BASE_URL  — The FHIR server endpoint (absolute URL)
  *   VITE_CLIENT_ID       — The OAuth2 client ID registered in Keycloak
  *   VITE_SCOPES          — Space-separated OAuth2 scopes
  *   VITE_REDIRECT_URI    — Where to return after authorization
@@ -24,14 +24,18 @@ import Client from "fhirclient/lib/Client";
  * Call this from the /launch route.
  */
 export function initSmartLaunch(): Promise<string | void> {
+  // Build an absolute URL for the FHIR server — the fhirclient library
+  // requires serverUrl to begin with "http(s)".
+  const fhirBase =
+    import.meta.env.VITE_FHIR_BASE_URL ||
+    `${window.location.origin}/fhir`;
+
   return FHIR.oauth2.authorize({
     clientId: import.meta.env.VITE_CLIENT_ID || "openfmr-smart-client",
-    scope:
-      import.meta.env.VITE_SCOPES ||
-      "launch/patient openid fhirUser user/Patient.read user/Patient.write user/Encounter.write user/Claim.read",
+    scope: import.meta.env.VITE_SCOPES || "openid profile email",
     redirectUri:
       import.meta.env.VITE_REDIRECT_URI || window.location.origin + "/",
-    iss: import.meta.env.VITE_FHIR_BASE_URL || "/fhir",
+    iss: fhirBase,
   });
 }
 
