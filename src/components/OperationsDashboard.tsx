@@ -34,7 +34,6 @@ function OperationsDashboard() {
   const [client, setClient] = useState<Client | null>(null);
   const [user, setUser] = useState<fhirclient.FHIR.Resource | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     completeSmartHandshake()
@@ -77,35 +76,6 @@ function OperationsDashboard() {
           <p className="mt-1 text-sm text-gray-400">
             Exchanging authorization code for access token
           </p>
-        </div>
-      </div>
-    );
-  }
-
-  // ── Error State ────────────────────────────────────────────────────────────
-  if (error) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-red-50 to-red-100 p-8">
-        <div className="max-w-md rounded-2xl bg-white p-8 shadow-xl ring-1 ring-red-100">
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
-            <svg
-              className="h-6 w-6 text-red-600"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"
-              />
-            </svg>
-          </div>
-          <h2 className="text-xl font-semibold text-red-800">
-            Authentication Error
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-red-600">{error}</p>
         </div>
       </div>
     );
