@@ -27,6 +27,9 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 # Copy the compiled static assets from the builder stage
 COPY --from=builder /app/dist /usr/share/nginx/html
 
+# Copy the SMART on FHIR well-known configuration
+COPY smart-configuration.json /usr/share/nginx/html/smart-configuration.json
+
 EXPOSE 80
 
 CMD ["nginx", "-g", "daemon off;"]
