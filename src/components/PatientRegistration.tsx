@@ -83,6 +83,11 @@ function PatientRegistration() {
       setForm({ firstName: "", lastName: "", dateOfBirth: "", gender: "", nationalId: "", phoneNumber: "" });
     } catch (err) {
       console.error("Failed to create Patient:", err);
+      // If the error is due to an expired token and we can't refresh, kick back to launch
+      if (err instanceof Error && (err.message.includes("refresh") || err.message.includes("401"))) {
+        navigate("/launch");
+        return;
+      }
       setSubmitStatus("error");
       setSubmitMessage(`Registration failed: ${err instanceof Error ? err.message : "Unknown error"}`);
     }
