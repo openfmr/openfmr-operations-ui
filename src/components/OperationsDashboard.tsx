@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { completeSmartHandshake } from "../utils/fhirWrapper";
+import { completeSmartHandshake, logout } from "../utils/fhirWrapper";
 import type Client from "fhirclient/lib/Client";
 import type { fhirclient } from "fhirclient/lib/types";
 
@@ -206,7 +206,7 @@ function OperationsDashboard() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 text-sm text-gray-500">
+          <div className="flex items-center gap-3 text-sm text-gray-500">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-100 text-primary-700">
               <svg
                 className="h-4 w-4"
@@ -223,6 +223,26 @@ function OperationsDashboard() {
               </svg>
             </div>
             <span className="font-medium text-gray-700">{userName}</span>
+            <button
+              onClick={logout}
+              className="ml-2 flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-500 transition-all hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+              title="Sign out"
+            >
+              <svg
+                className="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"
+                />
+              </svg>
+              Sign out
+            </button>
           </div>
         </div>
       </header>

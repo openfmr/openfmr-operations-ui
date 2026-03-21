@@ -52,3 +52,19 @@ export function initSmartLaunch(): Promise<string | void> {
 export function completeSmartHandshake(): Promise<Client> {
   return FHIR.oauth2.ready();
 }
+
+/**
+ * Log out the current user.
+ *
+ * Clears the fhirclient session from sessionStorage and redirects the
+ * browser to Keycloak's end_session_endpoint. After Keycloak logs the
+ * user out, it redirects back to the app's /launch page.
+ */
+export function logout(): void {
+  sessionStorage.clear();
+
+  const keycloakLogout =
+    "http://localhost:8443/realms/openfmr/protocol/openid-connect/logout";
+  const redirectAfterLogout = `${window.location.origin}/launch`;
+  window.location.href = `${keycloakLogout}?post_logout_redirect_uri=${encodeURIComponent(redirectAfterLogout)}&client_id=openfmr-smart-client`;
+}
