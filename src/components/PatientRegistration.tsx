@@ -70,7 +70,12 @@ function PatientRegistration() {
     };
 
     try {
-      const result = await client.create(patientResource);
+      const result = await client.request({
+        url: "Patient",
+        method: "POST",
+        body: JSON.stringify(patientResource),
+        headers: { "Content-Type": "application/fhir+json" },
+      });
       setSubmitStatus("success");
       setSubmitMessage(`Patient registered. ID: ${(result as { id?: string })?.id ?? "created"}`);
       setForm({ firstName: "", lastName: "", dateOfBirth: "", gender: "", nationalId: "", phoneNumber: "" });

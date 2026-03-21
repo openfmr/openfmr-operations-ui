@@ -1,1 +1,4 @@
 node_modules
+
+# Agent memory/skills files (local only)
+.agents/
